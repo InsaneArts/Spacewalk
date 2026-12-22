@@ -200,6 +200,8 @@ public final class TransitionStage {
 
     // MARK: Scrubbing (finger-driven transitions)
 
+    // A zero beginTime would let Core Animation pick the first commit as the origin.
+    private let scrubOrigin: Double = 1
     private let scrubDuration: Double = 1
 
     /// Freezes the stage's clock and lays the transition out as a one-second linear animation, so
@@ -207,17 +209,17 @@ public final class TransitionStage {
     public func beginScrub(settings: SpacewalkSettings, direction: Direction) {
         showResting()
         root.speed = 0
-        root.timeOffset = 0
+        root.timeOffset = scrubOrigin
         var linear = settings
         linear.easing = .linear
-        run(settings: linear, direction: direction, timing: AnimationTiming(duration: scrubDuration, easing: .linear, bounce: 0)) {}
+        runPrepared(settings: linear, direction: direction, timing: AnimationTiming(duration: scrubDuration, easing: .linear, bounce: 0)) {}
     }
 
     /// Progress 0...1 along the frozen transition.
     public func scrub(_ progress: Double) {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        root.timeOffset = min(1, max(0, progress)) * scrubDuration
+        root.timeOffset = scrubOrigin + min(1, max(0, progress)) * scrubDuration
         CATransaction.commit()
     }
 
@@ -225,6 +227,10 @@ public final class TransitionStage {
     /// unless a newer transition replaced this one first.
     public func run(settings: SpacewalkSettings, direction: Direction, timing: AnimationTiming, completion: @escaping () -> Void) {
         showResting()
+        runPrepared(settings: settings, direction: direction, timing: timing, completion: completion)
+    }
+
+    private func runPrepared(settings: SpacewalkSettings, direction: Direction, timing: AnimationTiming, completion: @escaping () -> Void) {
         generation += 1
         let myGeneration = generation
 
@@ -432,6 +438,7 @@ public final class TransitionStage {
             completion()
         }
         for (layer, animation, key) in animations {
+            if root.speed == 0 { animation.beginTime = scrubOrigin }
             layer.add(animation, forKey: key)
         }
         CATransaction.commit()
