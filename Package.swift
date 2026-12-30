@@ -11,7 +11,7 @@ let package = Package(
     ],
     dependencies: [
         // Self-updates, signed with EdDSA, from appcast.xml in this repo.
-        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.10.0"),
+        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.11.2"),
         // Opens the right privacy pane and lets the user drag the app into its list.
         .package(url: "https://github.com/jaywcjlove/PermissionFlow", from: "2.9.1"),
     ],
