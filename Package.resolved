@@ -1,5 +1,5 @@
 {
-  "originHash" : "ffafbe27b813c90ad94f9e69afa2ae6cd7ee9da81cc8d2f9514575b13246f262",
+  "originHash" : "65dcf58b1791b6248ed06f0e6af71e3b7b5db89d5d8468e110299f649e81583b",
   "pins" : [
     {
       "identity" : "permissionflow",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/sparkle-project/Sparkle",
       "state" : {
-        "revision" : "eef1a539a373c1f1a320624b1130fc5de7b2e100",
-        "version" : "2.10.0"
+        "revision" : "436ee087635f9632a2337e3f8ad0d91a6daeff65",
+        "version" : "2.11.2"
       }
     }
   ],
